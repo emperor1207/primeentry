@@ -4,6 +4,10 @@
   var bar=document.getElementById('filters');
   fetch('assets/samples.json').then(function(r){return r.json()}).then(function(items){
     items.sort(function(a,b){return (b.date||'').localeCompare(a.date||'')});
+    if(!items.length){
+      list.innerHTML='<p class="note">Downloadable document samples are being prepared. In the meantime, see the anonymized case snapshots on the <a href="index.html#work">home page</a>.</p>';
+      return;
+    }
     var cats=['All'];items.forEach(function(i){if(cats.indexOf(i.category)<0)cats.push(i.category)});
     function draw(cat){
       list.innerHTML='';
@@ -27,9 +31,23 @@
 
 (function(){
   var S=window.SITE||{};
-  document.querySelectorAll('[data-booking]').forEach(function(a){a.href=S.booking;a.target='_blank';a.rel='noopener'});
+  var bookingConfigured=S.booking&&S.booking.indexOf('YOUR-USERNAME')===-1;
+  document.querySelectorAll('[data-booking]').forEach(function(a){
+    a.href=bookingConfigured?S.booking:'contact.html';
+    if(bookingConfigured){a.target='_blank';a.rel='noopener'}
+  });
   var f=document.getElementById('contact-form');
-  if(f&&S.formId)f.action='https://formspree.io/f/'+S.formId;
+  var formConfigured=S.formId&&S.formId.indexOf('YOUR_FORM_ID')===-1;
+  if(f&&formConfigured)f.action='https://formspree.io/f/'+S.formId;
+  else if(f){
+    var submit=f.querySelector('[type="submit"]');
+    if(submit)submit.disabled=true;
+    var notice=document.createElement('p');
+    notice.className='note';
+    notice.setAttribute('role','status');
+    notice.textContent='The message form is not connected yet. Please contact me by email or WhatsApp above.';
+    f.insertBefore(notice,submit);
+  }
   var box=document.getElementById('testimonial-list');
   if(box){
     fetch('assets/testimonials.json').then(function(r){return r.json()}).then(function(items){
