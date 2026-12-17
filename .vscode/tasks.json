@@ -1,0 +1,29 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "PrimeEntry: Start local server",
+            "type": "process",
+            "command": "python",
+            "args": [
+                "-m",
+                "http.server",
+                "5500",
+                "--directory",
+                "${workspaceFolder}/primeentry"
+            ],
+            "isBackground": true,
+            "problemMatcher": {
+                "owner": "primeentry",
+                "pattern": {
+                    "regexp": "."
+                },
+                "background": {
+                    "activeOnStart": true,
+                    "beginsPattern": ".*",
+                    "endsPattern": "Serving HTTP on .*"
+                }
+            }
+        }
+    ]
+}

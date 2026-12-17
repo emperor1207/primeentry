@@ -31,9 +31,9 @@
 
 (function(){
   var S=window.SITE||{};
-  var bookingConfigured=S.booking&&S.booking.indexOf('YOUR-USERNAME')===-1;
+  var bookingConfigured=!!(S.booking&&S.booking.trim());
   document.querySelectorAll('[data-booking]').forEach(function(a){
-    a.href=bookingConfigured?S.booking:'contact.html';
+    a.href=bookingConfigured?S.booking:'contact.html#appointment-request';
     if(bookingConfigured){a.target='_blank';a.rel='noopener'}
   });
   var f=document.getElementById('contact-form');
@@ -41,12 +41,19 @@
   if(f&&formConfigured)f.action='https://formspree.io/f/'+S.formId;
   else if(f){
     var submit=f.querySelector('[type="submit"]');
-    if(submit)submit.disabled=true;
+    if(submit){submit.disabled=false;submit.textContent='Open email draft'}
     var notice=document.createElement('p');
     notice.className='note';
     notice.setAttribute('role','status');
-    notice.textContent='The message form is not connected yet. Please contact me by email or WhatsApp above.';
+    notice.textContent='The direct form service is not connected yet. Submit to open an email draft addressed to sulaimonhamzat16@gmail.com.';
     f.insertBefore(notice,submit);
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var data=new FormData(f);
+      var subject='Website inquiry from '+(data.get('name')||'visitor');
+      var body='Name: '+(data.get('name')||'')+'\nEmail: '+(data.get('email')||'')+'\nCategory: '+(data.get('category')||'')+'\n\n'+(data.get('message')||'');
+      window.location.href='mailto:sulaimonhamzat16@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+    });
   }
   var box=document.getElementById('testimonial-list');
   if(box){

@@ -1,5 +1,5 @@
-/* Edit ONLY this file for your booking link and form ID. */
+/* Add your public appointment-scheduling link here when available. */
 window.SITE = {
-  booking: "https://cal.com/YOUR-USERNAME/consultation",
-  formId: "YOUR_FORM_ID"
+  booking: "",
+  formId: ""
 };
